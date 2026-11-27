@@ -16,11 +16,19 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v4
       - uses: pnpm/setup@v3
-      - name: Build plugin
-        run: pnpm run build
+      - name: Build theme extension
+        run: |
+          pnpm run build
+          env -C dist zip -r ../theme-extension.zip .
+        working-directory: packages/theme-extension
+      - name: Build anywidget
+        run: |
+          pnpm run build
+          env -C dist zip -r ../anywidget.zip .
+        working-directory: packages/anywidget
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           tag: ${{ github.ref }}
           files: |
-            dist/
+            packages/*/*.zip
