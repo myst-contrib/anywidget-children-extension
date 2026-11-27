@@ -4,8 +4,7 @@ import { federation } from '@module-federation/vite';
 import { buildRemoteShared } from '@myst-theme/federation';
 import pkg from './package.json' with { type: 'json' };
 
-const builtName = 'anywidget-children';
-const extensionName = 'anywidget-extension';
+const extensionName = 'anywidget-children';
 
 export default defineConfig({
   plugins: [
@@ -31,11 +30,11 @@ export default defineConfig({
   ssr: { noExternal: true },
   environments: {
     client: {
-      build: { outDir: `dist/${builtName}/` },
+      build: { outDir: `dist/` },
     },
     ssr: {
       build: {
-        outDir: `dist/${builtName}/`,
+        outDir: `dist/`,
         ssr: './src/index.tsx',
       },
     },
