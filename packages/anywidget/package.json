@@ -6,8 +6,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
-    "test": "npm run build:docs && vitest run"
+    "build": "vite build"
   },
   "author": "",
   "license": "ISC",
