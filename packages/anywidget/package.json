@@ -1,10 +1,12 @@
 {
-  "name": "myst-table-filter",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "anywidget",
+  "version": "0.0.1",
+  "private": true,
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "esbuild src/index.jsx --bundle --outfile=dist/widget.mjs --format=esm",
+    "build": "vite build",
     "test": "npm run build:docs && vitest run"
   },
   "author": "",
